@@ -1,10 +1,10 @@
 export default {
-	title: "Eleventy Base Blog v9",
+	title: "Charadani",
 	url: "https://example.com/",
-	language: "en",
-	description: "I am writing about my experiences as a naval navel-gazer.",
+	language: "es",
+	description: "persona, animal y cosa",
 	author: {
-		name: "Your Name Here",
+		name: "Daniel Montalvo",
 		email: "youremailaddress@example.com",
 		url: "https://example.com/about-me/"
 	}
