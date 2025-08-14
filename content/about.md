@@ -1,9 +1,9 @@
----js
-const eleventyNavigation = {
-	key: "About",
-	order: 3
-};
 ---
-# About
+title: "Sobre mí"
+eleventyNavigation:
+  key: "Sobre mí"
+  order: 3
+---
+# Sobre mí
 
-I am a person that writes stuff.
+Político frustrado, músico frustrado, periodista frustrado. Persona, animal y cosa.
