@@ -1,0 +1,14 @@
+---
+layout: layouts/home.njk
+title: Podcast
+eleventyNavigation:
+  key: Podcast
+  order: 3
+---
+
+<h1>Podcast</h1>
+
+<p>Suscríbete al podcast: <a href="/podcast/feed.xml">RSS Feed</a></p>
+
+{% set postslist = collections.podcast %}
+{% include "postslist.njk" %}

@@ -2,7 +2,7 @@
 title: "Sobre mí"
 eleventyNavigation:
   key: "Sobre mí"
-  order: 3
+  order: 4
 ---
 # Sobre mí
 

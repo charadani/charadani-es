@@ -1,0 +1,32 @@
+---
+permalink: /podcast/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ metadata.title }}</title>
+    <description>{{ metadata.description }}</description>
+    <language>{{ metadata.language }}</language>
+    <link>{{ metadata.url }}</link>
+    <atom:link href="{{ permalink | absoluteUrl(metadata.url) }}" rel="self" type="application/rss+xml"/>
+    <itunes:author>{{ metadata.author.name }}</itunes:author>
+    <itunes:image href="{{ metadata.feed.image | absoluteUrl(metadata.url) }}"/>
+    <itunes:category text="{{ metadata.feed.category }}"/>
+    <itunes:explicit>{{ metadata.feed.explicit }}</itunes:explicit>
+    <itunes:subtitle>{{ metadata.feed.subtitle }}</itunes:subtitle>
+
+    {%- for episode in collections.podcast | reverse %}
+      <item>
+        <title>{{ episode.data.title }}</title>
+        <description><![CDATA[{{ episode.templateContent | striptags(true) }}]]></description>
+        <pubDate>{{ episode.date | rfc822 }}</pubDate>
+        <guid>{{ episode.url | absoluteUrl(metadata.url) }}</guid>
+        <link>{{ episode.url | absoluteUrl(metadata.url) }}</link>
+        <enclosure url="{{ episode.data.audio.url | absoluteUrl(metadata.url) }}" length="{{ episode.data.audio.size }}" type="{{ episode.data.audio.type }}"/>
+        <itunes:duration>{{ episode.data.audio.duration }}</itunes:duration>
+        <itunes:author>{{ metadata.author.name }}</itunes:author>
+      </item>
+    {%- endfor %}
+  </channel>
+</rss>

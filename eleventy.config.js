@@ -3,6 +3,9 @@ import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import pluginNavigation from "@11ty/eleventy-navigation";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import { getAudioDurationInSeconds } from "get-audio-duration";
+import { readFileSync, statSync } from "fs";
+import path from "path";
 
 import pluginFilters from "./_config/filters.js";
 
@@ -110,13 +113,28 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addPlugin(pluginFilters);
 
 	eleventyConfig.addPlugin(IdAttributePlugin, {
-		// by default we use Eleventy’s built-in `slugify` filter:
+		// by default we use Eleventy's built-in `slugify` filter:
 		// slugify: eleventyConfig.getFilter("slugify"),
 		// selector: "h1,h2,h3,h4,h5,h6", // default
 	});
 
 	eleventyConfig.addShortcode("currentBuildDate", () => {
 		return (new Date()).toISOString();
+	});
+
+	// Audio shortcode for podcast episodes
+	eleventyConfig.addShortcode("audio", function(url) {
+		return `<audio controls preload="metadata" style="width: 100%; max-width: 500px;">
+			<source src="${url}" type="audio/mpeg">
+			Your browser does not support the audio element.
+		</audio>`;
+	});
+
+	// Podcast collection
+	eleventyConfig.addCollection("podcast", function(collectionApi) {
+		return collectionApi.getFilteredByTag("podcast").sort(function(a, b) {
+			return b.date - a.date;
+		});
 	});
 
 	// Features to make your build faster (when you need them)
